@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Safari Chocolat | Boutique en ligne</title>
+  <meta name="description" content="Safari Chocolat : chocolat congolais artisanal, produits gourmands et commandes en ligne." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brown:#32160d;
+      --brown2:#4b2417;
+      --brown3:#6d3a22;
+      --gold:#e8bb4d;
+      --gold2:#f8dc83;
+      --cream:#fff4dc;
+      --cream2:#fffaf0;
+      --green:#2e8b57;
+      --white:#ffffff;
+      --shadow:0 26px 80px rgba(50,22,13,.22);
+      --radius:28px;
+    }
+.people-gallery {
+  padding: 40px 20px;
+  background: #fff7e6;
+}
+
+.people-gallery h2 {
+  font-size: 28px;
+  color: #2b0f0f;
+  margin-bottom: 8px;
+}
+
+.people-gallery p {
+  color: #6b4a3a;
+  margin-bottom: 20px;
+}
+
+.people-slider {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 15px;
+}
+
+.people-slider::-webkit-scrollbar {
+  height: 8px;
+}
+
+.people-slider::-webkit-scrollbar-thumb {
+  background: #3a1712;
+  border-radius: 20px;
+}
+
+.people-card {
+  min-width: 280px;
+  height: 360px;
+  border-radius: 24px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  background: #fff;
+}
+
+.people-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}@media (max-width: 600px) {
+  .people-card {
+    min-width: 85%;
+    height: 360px;
+  }
+}
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Inter,system-ui,sans-serif;
+      background:var(--cream);
+      color:var(--brown);
+      overflow-x:hidden;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    button,input,textarea,select{
+      font-family:inherit;
+    }
+
+    .top{
+      background:linear-gradient(90deg,var(--brown),var(--brown2));
+      color:var(--gold2);
+      text-align:center;
+      padding:10px 16px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,244,220,.86);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(75,36,23,.12);
+    }
+
+    .nav{
+      max-width:1180px;
+      margin:auto;
+      height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 20px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+    }
+
+    .logo{
+      width:52px;
+      height:52px;
+      border-radius:50%;
+      background:var(--gold);
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+      box-shadow:0 12px 34px rgba(80,39,17,.22);
+    }
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .brand-name{
+      font-size:20px;
+      letter-spacing:-.5px;
+    }
+
+    .links{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      font-size:14px;
+      font-weight:800;
+    }
+
+    .links a{
+      opacity:.8;
+      transition:.2s;
+    }
+
+    .links a:hover{
+      opacity:1;
+      color:var(--brown3);
+    }
+
+    .cart-btn{
+      border:0;
+      background:var(--brown);
+      color:white;
+      padding:13px 17px;
+      border-radius:999px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:0 12px 30px rgba(50,22,13,.25);
+      transition:.25s;
+    }
+
+    .cart-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .menu{
+      display:none;
+      border:0;
+      background:transparent;
+      font-size:30px;
+      color:var(--brown);
+      cursor:pointer;
+    }
+
+    .hero{
+      position:relative;
+      min-height:calc(100vh - 104px);
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 20% 20%,rgba(232,187,77,.55),transparent 30%),
+        radial-gradient(circle at 80% 15%,rgba(255,255,255,.18),transparent 26%),
+        linear-gradient(135deg,#32160d,#5f2d1a 52%,#d8a73b);
+      color:white;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:radial-gradient(circle,rgba(255,255,255,.14) 1px,transparent 1px);
+      background-size:42px 42px;
+      animation:bg 18s linear infinite;
+      opacity:.55;
+    }
+
+    @keyframes bg{
+      to{
+        background-position:240px 160px;
+      }
+    }
+
+    .hero-inner{
+      position:relative;
+      max-width:1180px;
+      margin:auto;
+      padding:88px 20px 110px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-flex;
+      gap:9px;
+      align-items:center;
+      padding:10px 15px;
+      border-radius:999px;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.22);
+      color:#fff2d0;
+      font-weight:900;
+      margin-bottom:22px;
+      backdrop-filter:blur(12px);
+    }
+
+    h1{
+      font-size:clamp(44px,7vw,86px);
+      line-height:.94;
+      letter-spacing:-3px;
+      margin-bottom:22px;
+    }
+
+    .script{
+      font-family:Pacifico,cursive;
+      color:var(--gold2);
+      font-weight:400;
+      letter-spacing:0;
+    }
+
+    .hero p{
+      font-size:18px;
+      line-height:1.7;
+      color:#fff3d8;
+      max-width:620px;
+      margin-bottom:30px;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:54px;
+      padding:0 22px;
+      border-radius:999px;
+      font-weight:900;
+      border:0;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    .primary{
+      background:linear-gradient(135deg,var(--gold),#ffe598);
+      color:var(--brown);
+      box-shadow:0 18px 42px rgba(232,187,77,.35);
+    }
+
+    .secondary{
+      background:rgba(255,255,255,.13);
+      color:white;
+      border:1px solid rgba(255,255,255,.25);
+      backdrop-filter:blur(12px);
+    }
+
+    .stage{
+      position:relative;
+      min-height:520px;
+      display:grid;
+      place-items:center;
+      perspective:1000px;
+    }
+
+    .hero-product{
+      width:min(430px,90vw);
+      border-radius:34px;
+      box-shadow:0 35px 100px rgba(0,0,0,.38);
+      animation:packFloat 5s ease-in-out infinite;
+      transform:rotate(-4deg);
+      border:1px solid rgba(255,255,255,.18);
+    }
+
+    @keyframes packFloat{
+      0%,100%{
+        transform:rotate(-4deg) translateY(0);
+      }
+      50%{
+        transform:rotate(2deg) translateY(-22px);
+      }
+    }
+
+    .float{
+      position:absolute;
+      font-size:56px;
+      animation:item 6s ease-in-out infinite;
+      filter:drop-shadow(0 14px 18px rgba(0,0,0,.2));
+      z-index:4;
+    }
+
+    .f1{left:4%;top:16%;}
+    .f2{right:6%;top:22%;animation-delay:.7s;}
+    .f3{left:12%;bottom:16%;animation-delay:1.4s;}
+    .f4{right:12%;bottom:14%;animation-delay:2s;}
+
+    @keyframes item{
+      50%{
+        transform:translateY(-20px) rotate(10deg);
+      }
+    }
+
+    section{
+      padding:90px 20px;
+    }
+
+    .container{
+      max-width:1180px;
+      margin:auto;
+    }
+
+    .head{
+      text-align:center;
+      margin-bottom:44px;
+    }
+
+    .kicker{
+      color:var(--green);
+      font-weight:1000;
+      text-transform:uppercase;
+      letter-spacing:1.4px;
+      font-size:13px;
+      margin-bottom:10px;
+    }
+
+    .title{
+      font-size:clamp(32px,5vw,56px);
+      letter-spacing:-2px;
+      line-height:1.05;
+      margin-bottom:16px;
+    }
+
+    .text{
+      max-width:760px;
+      margin:auto;
+      color:#70422b;
+      line-height:1.75;
+      font-size:17px;
+    }
+
+    .intro-grid{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:34px;
+      align-items:center;
+    }
+
+    .visual{
+      min-height:430px;
+      border-radius:var(--radius);
+      background:white;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .visual img{
+      width:100%;
+      height:100%;
+      min-height:430px;
+      object-fit:cover;
+      transition:.5s;
+    }
+
+    .visual:hover img{
+      transform:scale(1.05);
+    }
+
+    .visual b{
+      position:absolute;
+      left:24px;
+      bottom:24px;
+      right:24px;
+      color:white;
+      background:rgba(50,22,13,.75);
+      backdrop-filter:blur(10px);
+      padding:14px 18px;
+      border-radius:18px;
+      font-size:20px;
+      line-height:1.4;
+    }
+
+    .card{
+      background:white;
+      border-radius:var(--radius);
+      padding:32px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card h2{
+      font-size:36px;
+      letter-spacing:-1.4px;
+      margin-bottom:16px;
+    }
+
+    .card p{
+      color:#70422b;
+      line-height:1.8;
+      margin-bottom:18px;
+    }
+
+    .note{
+      background:#fff4dc;
+      border-left:5px solid var(--gold);
+      padding:16px;
+      border-radius:18px;
+      font-weight:800;
+      color:#5b2d18;
+    }
+
+    .products{
+      background:#fff8e7;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:24px;
+    }
+
+    .product{
+      background:white;
+      border-radius:30px;
+      padding:22px;
+      box-shadow:0 22px 70px rgba(80,39,17,.15);
+      border:1px solid rgba(75,36,23,.08);
+      transition:.35s;
+      overflow:hidden;
+    }
+
+    .product:hover{
+      transform:translateY(-10px);
+      box-shadow:0 32px 90px rgba(80,39,17,.24);
+    }
+
+    .pimg{
+  height:260px;
+  border-radius:24px;
+  display:grid;
+  place-items:center;
+  margin-bottom:20px;
+  background:linear-gradient(150deg,#3b180e,#6c321d 52%,#e6b845 53%,#f7d46f);
+  overflow:hidden;
+  font-size:90px;
+
+}
+      
+      
+      
+      
+      
+    }
+
+    
+}.pimg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+    
+
+    .product:hover .pimg img{
+      transform:scale(1.08);
+    }
+
+    .product h3{
+      font-size:26px;
+      letter-spacing:-.8px;
+      margin-bottom:8px;
+    }
+
+    .product p{
+      color:#70422b;
+      line-height:1.65;
+      margin-bottom:18px;
+      min-height:78px;
+    }
+
+    .meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-weight:1000;
+      margin-bottom:18px;
+    }
+
+    .price{
+      background:var(--cream);
+      padding:9px 13px;
+      border-radius:999px;
+      color:var(--brown2);
+    }
+
+    .qty{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+
+    .qty button{
+      width:38px;
+      height:38px;
+      border:0;
+      border-radius:50%;
+      background:var(--cream);
+      font-weight:1000;
+      font-size:18px;
+      cursor:pointer;
+      color:var(--brown);
+    }
+
+    .qty input{
+      width:58px;
+      height:38px;
+      border:1px solid #ead2a0;
+      border-radius:999px;
+      text-align:center;
+      font-weight:1000;
+      color:var(--brown);
+    }
+
+    .add{
+      width:100%;
+      height:50px;
+      border:0;
+      border-radius:999px;
+      background:var(--brown);
+      color:white;
+      font-weight:1000;
+      cursor:pointer;
+      transition:.25s;
+    }
+
+    .add:hover{
+      background:var(--brown2);
+      transform:translateY(-2px);
+    }
+
+    .process{
+      background:linear-gradient(135deg,var(--brown),#542818);
+      color:white;
+      border-radius:36px;
+      padding:44px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:30px;
+      align-items:center;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .process::after{
+      content:"";
+      position:absolute;
+      right:-80px;
+      top:-80px;
+      width:250px;
+      height:250px;
+      border-radius:50%;
+      background:rgba(232,187,77,.18);
+    }
+
+    .process h2{
+      font-size:clamp(30px,4vw,50px);
+      letter-spacing:-2px;
+      margin-bottom:14px;
+    }
+
+    .process p{
+      color:#fff0d1;
+      line-height:1.8;
+    }
+
+    .steps{
+      display:grid;
+      gap:14px;
+      z-index:2;
+    }
+
+    .step{
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:20px;
+      padding:18px;
+      display:flex;
+      gap:14px;
+    }
+
+    .step b{
+      background:var(--gold);
+      color:var(--brown);
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      flex:none;
+    }
+
+    .step span{
+      display:block;
+      color:#ffeec8;
+      font-size:14px;
+      line-height:1.5;
+      margin-top:4px;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+
+    .gallery-item{
+      min-height:230px;
+      border-radius:26px;
+      background:white;
+      box-shadow:0 18px 50px rgba(80,39,17,.16);
+      position:relative;
+      overflow:hidden;
+      transition:.3s;
+    }
+
+    .gallery-item:hover{
+      transform:scale(1.035);
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:100%;
+      min-height:230px;
+      object-fit:cover;
+    }
+
+    .gallery-item::after{
+      content:attr(data-title);
+      position:absolute;
+      left:16px;
+      bottom:16px;
+      background:rgba(50,22,13,.82);
+      color:white;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:1000;
+      font-size:13px;
+    }
+
+    .contact{
+      background:linear-gradient(180deg,#fff8e7,#f7df9f);
+    }
+
+    .contact-box{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:28px;
+      background:white;
+      border-radius:36px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .info{
+      background:linear-gradient(145deg,var(--brown),var(--brown2));
+      border-radius:28px;
+      color:white;
+      padding:30px;
+    }
+
+    .info h2{
+      font-size:34px;
+      margin-bottom:14px;
+    }
+
+    .info p{
+      color:#fff0d1;
+      line-height:1.75;
+      margin-bottom:22px;
+    }
+
+    .line{
+      padding:14px 0;
+      border-top:1px solid rgba(255,255,255,.14);
+      font-weight:900;
+      color:#fff6df;
+    }
+
+    form{
+      display:grid;
+      gap:14px;
+    }
+
+    .field{
+      display:grid;
+      gap:7px;
+    }
+
+    .field label{
+      font-size:13px;
+      font-weight:1000;
+    }
+
+    .field input,
+    .field textarea,
+    .field select{
+      width:100%;
+      border:1px solid #ead2a0;
+      border-radius:18px;
+      padding:15px 16px;
+      outline:none;
+      background:#fffaf0;
+      color:var(--brown);
+      font-weight:700;
+    }
+
+    .field textarea{
+      min-height:96px;
+      resize:vertical;
+    }
+
+    .total-box{
+      background:var(--cream);
+      border-radius:20px;
+      padding:18px;
+      font-weight:1000;
+      display:flex;
+      justify-content:space-between;
+    }
+
+    .send{
+      height:56px;
+      border:0;
+      border-radius:999px;
+      background:#25D366;
+      color:white;
+      font-weight:1000;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow:0 18px 40px rgba(37,211,102,.22);
+    }
+
+    footer{
+      background:var(--brown);
+      color:white;
+      padding:44px 20px;
+      text-align:center;
+    }u
+
+    footer .brand{
+      justify-content:center;
+      margin-bottom:16px;
+    }
+
+    footer p{
+      color:#ffeec8;
+      line-height:1.7;
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(19,9,5,.55);
+      z-index:90;
+      opacity:0;
+      pointer-events:none;
+      transition:.3s;
+    }
+
+    .overlay.open{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .cart{
+      position:fixed;
+      right:-440px;
+      top:0;
+      width:min(420px,100vw);
+      height:100vh;
+      background:white;
+      z-index:100;
+      box-shadow:-20px 0 80px rgba(0,0,0,.18);
+      transition:.35s;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .cart.open{
+      right:0;
+    }
+
+    .cart-head{
+      padding:22px;
+      border-bottom:1px solid #f0dfba;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .cart-head h2{
+      font-size:24px;
+    }
+
+    .close{
+      border:0;
+      background:var(--cream);
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      font-size:24px;
+      cursor:pointer;
+      color:var(--brown);
+    }
+
+    .cart-items{
+      padding:18px;
+      overflow:auto;
+      flex:1;
+      display:grid;
+      gap:12px;
+      align-content:start;
+    }
+
+    .cart-item{
+      background:#fff8e7;
+      border-radius:20px;
+      padding:14px;
+      display:grid;
+      grid-template-columns:48px 1fr auto;
+      gap:12px;
+      align-items:center;
+    }
+
+    .cicon{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      background:var(--gold);
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+    }
+
+    .cicon img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .cart-item small{
+      font-weight:900;
+      color:#70422b;
+    }
+
+    .remove{
+      border:0;
+      background:var(--brown);
+      color:white;
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      cursor:pointer;
+    }
+
+    .cart-foot{
+      padding:18px;
+      border-top:1px solid #f0dfba;
+      display:grid;
+      gap:12px;
+    }
+
+    .cart-total{
+      display:flex;
+      justify-content:space-between;
+      font-size:20px;
+      font-weight:1000;
+    }
+
+    .wa{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:60;
+      background:#25D366;
+      color:white;
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-size:30px;
+      box-shadow:0 18px 45px rgba(37,211,102,.35);
+      animation:pulse 2.2s infinite;
+    }
+
+    @keyframes pulse{
+      50%{
+        transform:scale(1.08);
+      }
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(34px);
+      transition:.8s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:900px){
+      .links{
+        position:fixed;
+        left:16px;
+        right:16px;
+        top:90px;
+        background:white;
+        border-radius:24px;
+        box-shadow:var(--shadow);
+        padding:18px;
+        display:none;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .links.open{
+        display:flex;
+      }
+
+      .menu{
+        display:block;
+      }
+
+      .hero-inner,
+      .intro-grid,
+      .process,
+      .contact-box{
+        grid-template-columns:1fr;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      .gallery-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .stage{
+        min-height:440px;
+      }
+    }
+
+    @media(max-width:540px){
+      .brand-name{
+        font-size:16px;
+      }
+
+      .logo{
+        width:46px;
+        height:46px;
+      }
+
+      .cart-btn{
+        font-size:13px;
+        padding:12px;
+      }
+
+      .hero-inner{
+        padding:58px 16px 86px;
+      }
+
+      section{
+        padding:70px 16px;
+      }
+
+      .actions .btn{
+        width:100%;
+      }
+
+      .gallery-grid{
+        grid-template-columns:1fr;
+      }
+
+      .process{
+        padding:26px;
+        border-radius:28px;
+      }
+
+      .contact-box{
+        padding:14px;
+        border-radius:28px;
+      }
+
+      .info{
+        padding:22px;
+      }
+
+      h1{
+        letter-spacing:-2px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top">
+    Safari Chocolat · Chocolat congolais artisanal · Kolwezi - Lubumbashi
+  </div>
+
+  <header>
+    <nav class="nav">
+      <a href="#home" class="brand">
+        <span class="logo">
+          <img src="logo-safari.jpg" alt="Logo Safari Chocolat">
+        </span>
+        <span class="brand-name">Safari Chocolat</span>
+      </a>
+
+      <div class="links" id="links">
+        <a href="#produits">Produits</a>
+        <a href="#commande">Commande</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="cart-btn" onclick="openCart()">🛒 Panier <span id="cartCount">0</span></button>
+        <button class="menu" onclick="toggleMenu()">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-inner">
+
+        <div class="reveal">
+          <div class="badge">🍫 Chocolat congolais artisanal</div>
+
+          <h1>Découvrez le goût <span class="script">Safari</span></h1>
+
+          <p>
+  Safari Chocolat vous fait découvrir une gamme gourmande de chocolats,
+  chips et sel de table, conçue avec passion par des Congolais.
+  Un goût authentique, local et fièrement africain, pensé pour accompagner
+  vos moments de plaisir, vos colis cadeaux et vos instants de partage.
+</p>
+
+          <div class="actions">
+            <a class="btn primary" href="#produits">Découvrir les produits</a>
+            <button class="btn secondary" onclick="openCart()">Commander maintenant</button>
+          </div>
+        </div>
+
+        <div class="stage reveal">
+           <img class="hero-product" src="safari-choco-pack.jpg" alt="Safari Choco">
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container intro-grid">
+
+        <div class="visual reveal">
+          <img src="safari-new-packaging.jpg" alt="Nouveau packaging Safari Chocolat">
+          <b>Un packaging moderne, gourmand et reconnaissable.</b>
+        </div>
+
+        <div class="card reveal">
+          <div class="kicker">Notre univers</div>
+
+          <h2>Une expérience simple, rapide et professionnelle.</h2>
+
+          <p>
+  Safari Chocolat est une marque congolaise qui valorise le goût africain
+  à travers des produits gourmands, modernes et accessibles.
+</p>
+
+<p>
+  Le site permet aux clients de découvrir les produits Safari, de voir les formats,
+  les prix et les quantités disponibles, puis de composer leur panier facilement
+  depuis leur téléphone.
+</p>
+
+<p>
+  Une fois la commande confirmée, l’échange continue directement sur WhatsApp
+  afin de valider les détails, l’adresse et l’organisation de la livraison.
+</p>
+
+          <div class="note">
+           Une commande simple, un échange rapide sur WhatsApp et une livraison organisée selon la disponibilité.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="products" id="produits">
+      <div class="container">
+
+        <div class="head reveal">
+          <div class="kicker">Produits</div>
+          <h2 class="title">Nos produits Safari</h2>
+          <p class="text">
+            Découvrez les produits disponibles et ajoutez-les au panier pour préparer votre commande.
+          </p>
+        </div>
+
+        <div class="grid">
+
+          <article class="product reveal">
+            <div class="pimg">
+              <img src="safari-choco-tablette.jpg" alt="Safari Choco">
+            </div>
+            <h3>Safari Choco</h3>
+            <p>
+              Chocolat au lait avec pépites de cacahuètes.
+              Packaging moderne et goût gourmand.
+            </p>
+            <div class="meta">
+              <span>95g</span>
+              <span class="price">8 000 FC</span>
+            </div>
+            <div class="qty">
+              <button onclick="changeQty('q1',-1)">−</button>
+              <input id="q1" value="1" readonly>
+              <button onclick="changeQty('q1',1)">+</button>
+            </div>
+            <button class="add" onclick="addToCart('Safari Choco',8000,'safari-choco-tablette.jpg','q1')">
+              Ajouter au panier
+            </button>
+          </article>
+
+          <article class="product reveal">
+            <div class="pimg">
+              <img src="chips.jpg" alt="Safari Chips">
+            </div>
+            <h3>Safari Chips</h3>
+            <p>
+              Chips de pomme de terre salées, parfaites pour les moments de détente
+              et les événements.
+            </p>
+            <div class="meta">
+              <span>250g</span>
+              <span class="price">2 000 FC</span>
+            </div>
+            <div class="qty">
+              <button onclick="changeQty('q2',-1)">−</button>
+              <input id="q2" value="1" readonly>
+              <button onclick="changeQty('q2',1)">+</button>
+            </div>
+            <button class="add" onclick="addToCart('Safari Chips',2000,'gamme-safari.jpg','q2')">
+              Ajouter au panier
+            </button>
+          </article>
+
+          <article class="product reveal">
+            <div class="pimg">
+              <img src="sel.jpg" alt="Safari Salt">
+            </div>
+            <h3>Safari Salt</h3>
+            <p>
+              Sel de table pur et naturel, présenté dans un packaging propre
+              et professionnel.
+            </p>
+            <div class="meta">
+              <span>500g</span>
+              <span class="price">2 500  FC</span>
+            </div>
+            <div class="qty">
+              <button onclick="changeQty('q3',-1)">−</button>
+              <input id="q3" value="1" readonly>
+              <button onclick="changeQty('q3',1)">+</button>
+            </div>
+            <button class="add" onclick="addToCart('Safari Salt',2500,'gamme-safari.jpg','q3')">
+              Ajouter au panier
+            </button>
+          </article>
+
+        </div>
+        <article class="product reveal">
+  <div class="p-img">
+    <img src="chocolat-peluche.jpg" alt="Chocolat en forme de peluche">
+  </div>
+
+  <h3>Chocolat en forme de peluche</h3>
+
+  <p>
+    Un chocolat original et gourmand, idéal pour offrir en cadeau,
+    composer un colis ou faire plaisir à une personne spéciale.
+  </p>
+
+  <div class="meta">
+    <span>Pièce</span>
+    <span class="price">4 000 FC</span>
+  </div>
+
+  <div class="qty">
+    <button onclick="changeQty('q4', -1)">−</button>
+    <input id="q4" value="1" readonly>
+    <button onclick="changeQty('q4', 1)">+</button>
+  </div>
+
+  <button class="add" onclick="addToCart('Chocolat en forme de peluche', 4000, 'chocolat-peluche.jpg', 'q4')">
+  Ajouter au panier
+</button>
+</article>
+      </div>
+      
+    </section>
+
+    <section id="commande">
+      <div class="container">
+
+        <div class="process reveal">
+          <div>
+            <div class="kicker" style="color:var(--gold2)">Commande</div>
+            <h2>Choisissez vos produits, puis confirmez votre commande.</h2>
+            <p>
+              Une fois le panier validé, la commande est préparée automatiquement
+              avec les produits, les quantités, le total et les informations du client.
+            </p>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <b>1</b>
+              <div>
+                <strong>Voir les produits</strong>
+                <span>Le client consulte la boutique.</span>
+              </div>
+            </div>
+
+            <div class="step">
+              <b>2</b>
+              <div>
+                <strong>Ajouter au panier</strong>
+                <span>Le total se calcule automatiquement.</span>
+              </div>
+            </div>
+
+            <div class="step">
+              <b>3</b>
+              <div>
+                <strong>Remplir ses infos</strong>
+                <span>Nom, téléphone, ville, adresse.</span>
+              </div>
+            </div>
+
+            <div class="step">
+              <b>4</b>
+              <div>
+                <strong>Confirmer la commande</strong>
+                <span>Safari Chocolat reçoit les détails et organise la livraison.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="container">
+
+        <div class="head reveal">
+          <div class="kicker">Galerie</div>
+          <h2 class="title">Univers Safari</h2>
+          <p class="text">
+            Des visuels gourmands pour renforcer l’image premium de la marque.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item reveal" data-title="Packaging">
+            <img src="safari-choco-pack.jpg" alt="Packaging Safari Choco">
+          </div>
+
+          <div class="gallery-item reveal" data-title="Logo">
+            <img src="safari-logo-variations.jpg" alt="Logo Safari Chocolat">
+          </div>
+
+          <div class="gallery-item reveal" data-title="Nouveau packaging">
+            <img src="safari-new-packaging.jpg" alt="Nouveau packaging Safari">
+          </div>
+
+          <div class="gallery-item reveal" data-title="Gamme Safari">
+            <img src="gamme-safari.jpg" alt="Gamme Safari">
+          </div>
+          
+          <div class="gallery-item">
+    <img src="galerie-personne-1.jpg" alt="Photo avec les clients">
+  </div>
+          
+       <div class="gallery-item">
+    <img src="galerie-personne-2.jpg" alt="Photo avec les clients">
+  </div>     
+        
+           </div>
+      
+ <section class="people-gallery">
+  <h2>Galerie</h2>
+  <p>Découvrez quelques moments avec nos clients et nos produits.</p>
+
+  <div class="people-slider">
+    <div class="people-card">
+      <img src="galerie-personne-1.jpg" alt="Photo client Safari Chocolat">
+    </div>
+
+    <div class="people-card">
+      <img src="galerie-personne-2.jpg" alt="Photo client Safari Chocolat">
+    </div>
+
+    <div class="people-card">
+      <img src="personne-3.jpg" alt="Photo client Safari Chocolat">
+    </div>
+
+    <div class="people-card">
+      <img src="personne-4.jpg" alt="Photo client Safari Chocolat">
+    </div>
+    <div class="gallery-item">
+    <img src="personnes-5.jpg" alt="Photo client Safari Chocolat">
+  </div>
+     </div>
+</section>     
+      
+      
+      
+      
+      
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+
+        <div class="contact-box reveal">
+
+          <div class="info">
+            <h2>Confirmer la commande</h2>
+            <p>
+              Remplissez les informations du client. Le site prépare automatiquement
+              la commande avec le panier, le total et l’adresse de livraison.
+            </p>
+
+            <div class="line">📍 Kolwezi - Lubumbashi</div>
+            <div class="line">📞 +243 978940280</div>
+            <div class="line">🛍️ Commande en ligne rapide</div>
+          </div>
+
+          <form onsubmit="sendOrder(event)">
+            <div class="field">
+              <label>Nom du client</label>
+              <input id="clientName" placeholder="Ex : Michée" required>
+            </div>
+
+            <div class="field">
+              <label>Téléphone</label>
+              <input id="clientPhone" placeholder="Ex : +243 ..." required>
+            </div>
+
+            <div class="field">
+              <label>Ville</label>
+              <select id="clientCity">
+                <option>Lubumbashi</option>
+                <option>Kolwezi</option>
+                <option>Autre ville</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Adresse ou indication de livraison</label>
+              <textarea id="clientAddress" placeholder="Quartier, avenue, référence..."></textarea>
+            </div>
+
+            <div class="total-box">
+              <span>Total panier</span>
+              <span id="formTotal">0 FC</span>
+            </div>
+
+            <button class="send" type="submit">
+              Confirmer la commande
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="brand">
+      <span class="logo">
+        <img src="logo-safari.jpg" alt="Logo Safari Chocolat">
+      </span>
+      <span class="brand-name">Safari Chocolat</span>
+    </div>
+
+    <p>
+      Safari Chocolat — Le goût du Congo en chaque bouchée.<br>
+      Boutique en ligne Safari Chocolat.
+    </p>
+  </footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+  <aside class="cart" id="cart">
+    <div class="cart-head">
+      <h2>Votre panier</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">0 FC</span>
+      </div>
+
+      <a class="btn primary" href="#contact" onclick="closeCart()">Finaliser la commande</a>
+    </div>
+  </aside>
+
+  <a class="wa" href="https://wa.me/243978940280" target="_blank">💬</a>
+
+  <script>
+    const WHATSAPP_NUMBER = '243978940280';
+    let cart = [];
+
+    function toggleMenu(){
+      document.getElementById('links').classList.toggle('open');
+    }
+
+    function openCart(){
+      document.getElementById('cart').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function closeCart(){
+      document.getElementById('cart').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    function formatFC(n){
+      return new Intl.NumberFormat('fr-FR').format(n) + ' FC';
+    }
+
+    function changeQty(id,delta){
+      const input = document.getElementById(id);
+      let v = parseInt(input.value || '1') + delta;
+
+      if(v < 1){
+        v = 1;
+      }
+
+      input.value = v;
+    }
+
+    function addToCart(name,price,image,qtyId){
+      const qty = parseInt(document.getElementById(qtyId).value || '1');
+      const found = cart.find(i => i.name === name);
+
+      if(found){
+        found.qty += qty;
+      }else{
+        cart.push({name,price,image,qty});
+      }
+
+      renderCart();
+      openCart();
+    }
+
+    function removeItem(index){
+      cart.splice(index,1);
+      renderCart();
+    }
+
+    function total(){
+      return cart.reduce((s,i) => s + i.price * i.qty, 0);
+    }
+
+    function renderCart(){
+      const box = document.getElementById('cartItems');
+      const count = document.getElementById('cartCount');
+      const cartTotal = document.getElementById('cartTotal');
+      const formTotal = document.getElementById('formTotal');
+
+      count.textContent = cart.reduce((s,i) => s + i.qty, 0);
+      cartTotal.textContent = formatFC(total());
+      formTotal.textContent = formatFC(total());
+
+      if(cart.length === 0){
+        box.innerHTML = '<p style="color:#70422b;line-height:1.6">Votre panier est vide. Ajoutez un produit pour préparer votre commande.</p>';
+        return;
+      }
+
+      box.innerHTML = cart.map((item,index) => `
+        <div class="cart-item">
+          <div class="cicon">
+            <img src="${item.image}" alt="${item.name}">
+          </div>
+
+          <div>
+            <strong>${item.name}</strong>
+            <small>${item.qty} × ${formatFC(item.price)}</small>
+          </div>
+
+          <button class="remove" onclick="removeItem(${index})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function sendOrder(e){
+      e.preventDefault();
+
+      if(cart.length === 0){
+        alert('Votre panier est vide. Ajoutez au moins un produit.');
+        return;
+      }
+
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const city = document.getElementById('clientCity').value;
+      const address = document.getElementById('clientAddress').value.trim();
+
+      const lines = cart.map(i =>
+        `- ${i.name} : ${i.qty} x ${formatFC(i.price)} = ${formatFC(i.qty * i.price)}`
+      ).join('%0A');
+
+      const msg =
+        `Bonjour Safari Chocolat,%0A%0A` +
+        `Je souhaite passer une commande :%0A` +
+        `${lines}%0A%0A` +
+        `Total : ${formatFC(total())}%0A%0A` +
+        `Informations client :%0A` +
+        `Nom : ${encodeURIComponent(name)}%0A` +
+        `Téléphone : ${encodeURIComponent(phone)}%0A` +
+        `Ville : ${encodeURIComponent(city)}%0A` +
+        `Adresse : ${encodeURIComponent(address || 'À préciser')}%0A%0A` +
+        `Merci.`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,'_blank');
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    },{threshold:.12});
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    renderCart();
+  </script>
+
+</body>
+</html>
